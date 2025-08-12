@@ -23,8 +23,7 @@ env:
   AWS_REGION: us-west-2
 jobs:
   upload:
-    runs-on: ubuntu-latest
-    # runs-on: ubuntu-latest-arm64
+    runs-on: ubuntu-latest-arm64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
