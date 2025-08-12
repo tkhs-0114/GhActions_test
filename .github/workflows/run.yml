@@ -12,7 +12,8 @@ on:
           - production
         description: 'ステージング(staging) or 本番(production) どちらにアップロードするか選んで下さい'
         required: true
-
+env:
+  STAGE: "default"
 jobs:
   run-go:
     runs-on: ubuntu-latest

@@ -7,5 +7,5 @@ import (
 
 func main() {
 	fmt.Println("Hello, World!")
-	fmt.Println("ENV: stage", os.Getenv("STAGE"))
+	fmt.Println("ENV: ", os.Getenv("STAGE"))
 }
