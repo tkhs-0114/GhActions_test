@@ -28,12 +28,12 @@ jobs:
       #     aws-region: ${{ env.AWS_REGION }}
       
       - name: "upload:staging"
-        run: make run
+        run: go run main.go
         env:
           RELEASE_STAGE: staging
           USE_LOCAL_STACK: false
       - name: "upload:production"
-        run: make run
+        run: go run main.go
         env:
           RELEASE_STAGE: production
           USE_LOCAL_STACK: false
