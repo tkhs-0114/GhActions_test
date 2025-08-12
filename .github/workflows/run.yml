@@ -12,8 +12,8 @@ on:
           - production
         description: 'ステージング(staging) or 本番(production) どちらにアップロードするか選んで下さい'
         required: true
-  # schedule:
-  #   - cron: '*/5 * * * *'
+  schedule:
+    - cron: '*/5 * * * *'
 # permissions:
 #   id-token: write
 #   contents: read
@@ -39,6 +39,7 @@ jobs:
 
       - name: "log"
         run: |
+          echo "Dev"
           echo "TASK_TYPE: $TASK_TYPE"
           echo "AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION"
           echo "AWS_REGION: $AWS_REGION"
