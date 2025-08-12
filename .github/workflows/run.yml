@@ -23,8 +23,8 @@ jobs:
         go-version: '1.21'
         
     - name: Display input message
-      run: echo "Message: ${{ inputs.message }}"
-      
+      run: echo "Message:" ${{ inputs.message }}
+
     - name: Run Go application
       run: go run main.go
       
