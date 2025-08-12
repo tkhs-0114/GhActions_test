@@ -3,37 +3,37 @@ name: Run Go Application
 # 手動でワークフローを実行するトリガー
 on:
   workflow_dispatch:
-    inputs:
-      release_stage:
-        type: choice
-        default: staging
-        options:
-          - staging
-          - production
-        description: 'ステージング(staging) or 本番(production) どちらにアップロードするか選んで下さい'
-        required: true
+  # schedule:
+  #   - cron: '*/5 * * * *'
+permissions:
+  # id-token: write
+  contents: read
 env:
-  STAGE: "default"
+  TASK_TYPE: "youtube"
+  AWS_DEFAULT_REGION: us-west-2
+  AWS_REGION: us-west-2
 jobs:
-  run-go:
-    runs-on: ubuntu-latest
-    
+  upload:
+    runs-on: ubuntu-latest-arm64
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-      
-    - name: Set up Go
-      uses: actions/setup-go@v4
-      with:
-        go-version-file: "go.mod"
-        
-    - name: Display input message
-      run: echo "Message:" ${{ inputs.message }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: "go.mod"
 
-    - name: Run Go application
-      run: go run main.go
-      env:
-        STAGE: ${{ inputs.release_stage }}
+      # - uses: aws-actions/configure-aws-credentials@v4
+      #   with:
+      #     audience: sts.amazonaws.com
+      #     role-to-assume: ${{ vars.LNS_SITE_WORKFLOWS_CI_AWS_ROLE_ARN}}
+      #     aws-region: ${{ env.AWS_REGION }}
       
-    - name: Show completion message
-      run: echo "Go application executed successfully!"
+      - name: "upload:staging"
+        run: make run
+        env:
+          RELEASE_STAGE: staging
+          USE_LOCAL_STACK: false
+      - name: "upload:production"
+        run: make run
+        env:
+          RELEASE_STAGE: production
+          USE_LOCAL_STACK: false
