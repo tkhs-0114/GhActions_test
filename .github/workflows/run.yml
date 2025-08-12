@@ -3,6 +3,15 @@ name: Run Go Application
 # 手動でワークフローを実行するトリガー
 on:
   workflow_dispatch:
+    inputs:
+      release_stage:
+        type: choice
+        default: staging
+        options:
+          - staging
+          - production
+        description: 'ステージング(staging) or 本番(production) どちらにアップロードするか選んで下さい'
+        required: true
   # schedule:
   #   - cron: '*/5 * * * *'
 # permissions:
@@ -14,7 +23,8 @@ env:
   AWS_REGION: us-west-2
 jobs:
   upload:
-    runs-on: ubuntu-latest-arm64
+    runs-on: ubuntu-latest
+    # runs-on: ubuntu-latest-arm64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
