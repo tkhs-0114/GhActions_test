@@ -13,10 +13,10 @@ on:
         description: 'ステージング(staging) or 本番(production) どちらにアップロードするか選んで下さい'
         required: true
   schedule:
-    - cron: '*/5 * * * *'
-# permissions:
-#   id-token: write
-#   contents: read
+    - cron: '0 * * * *'
+permissions:
+  id-token: write
+  contents: read
 env:
   TASK_TYPE: "youtube"
   YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
