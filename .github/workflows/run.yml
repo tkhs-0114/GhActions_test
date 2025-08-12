@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
   # schedule:
   #   - cron: '*/5 * * * *'
-permissions:
-  # id-token: write
-  contents: read
+# permissions:
+#   id-token: write
+#   contents: read
 env:
   TASK_TYPE: "youtube"
   AWS_DEFAULT_REGION: us-west-2
