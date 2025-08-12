@@ -19,6 +19,7 @@ on:
 #   contents: read
 env:
   TASK_TYPE: "youtube"
+  YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
   AWS_DEFAULT_REGION: us-west-2
   AWS_REGION: us-west-2
 jobs:
@@ -35,7 +36,15 @@ jobs:
       #     audience: sts.amazonaws.com
       #     role-to-assume: ${{ vars.LNS_SITE_WORKFLOWS_CI_AWS_ROLE_ARN}}
       #     aws-region: ${{ env.AWS_REGION }}
-      
+
+      - name: "log"
+        run: |
+          echo "TASK_TYPE: $TASK_TYPE"
+          echo "AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION"
+          echo "AWS_REGION: $AWS_REGION"
+          echo "RELEASE_STAGE: $RELEASE_STAGE"
+          echo "YOUTUBE_KEY: $YOUTUBE_KEY"
+
       - name: "upload:staging"
         run: go run main.go
         env:
